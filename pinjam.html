@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Peminjaman Buku</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <!-- ✅ CSS UTAMA (WAJIB) -->
+    <link
+      rel="stylesheet"
+      href="{{ url_for('static', filename='buku.css') }}"
+    />
+  </head>
+
+  <body>
+    <div class="layout">
+      <!-- ================= SIDEBAR ================= -->
+      <aside class="sidebar">
+        <h3>📚 Perpustakaan</h3>
+        <a href="/dashboard">🏠 Dashboard</a>
+        <a href="/buku">📘 Manajemen Buku</a>
+        <a href="/pinjam" class="active">🔄 Peminjaman Buku</a>
+        <a href="/logout" class="logout">🚪 Logout</a>
+      </aside>
+
+      <!-- ================= CONTENT ================= -->
+      <main class="content">
+        <h2>Peminjaman Buku</h2>
+        <p>Kelola transaksi peminjaman buku</p>
+
+        <div class="toolbar">
+          <button class="btn-add" onclick="openPinjam()">+ Tambah Buku</button>
+
+          <div class="search-box">
+            <input
+              type="text"
+              id="searchInput"
+              placeholder="Cari judul atau penulis..."
+              onkeyup="searchBuku()"
+            />
+          </div>
+        </div>
+
+        <!-- ================= MODAL PINJAM ================= -->
+        <div id="modalPinjam" class="modal">
+          <div class="modal-content">
+            <span class="close" onclick="closePinjam()">&times;</span>
+            <h3>Pinjam Buku</h3>
+
+            <form method="POST">
+              <input
+                type="text"
+                name="nama"
+                placeholder="Nama Peminjam"
+                required
+              />
+
+              <select name="buku_id" required>
+                <option value="">-- Pilih Buku --</option>
+                {% for b in buku %}
+                <option value="{{ b.id }}">
+                  {{ b.judul }} (Stok: {{ b.stok }})
+                </option>
+                {% endfor %}
+              </select>
+
+              <input
+                type="number"
+                name="jumlah"
+                min="1"
+                placeholder="Jumlah Pinjam"
+                required
+              />
+
+              {% if error %}
+              <p class="error">{{ error }}</p>
+              {% endif %}
+
+              <div class="modal-actions">
+                <button
+                  type="button"
+                  class="btn-cancel"
+                  onclick="closePinjam()"
+                >
+                  Batal
+                </button>
+                <button type="submit" class="btn-save">Pinjam</button>
+              </div>
+            </form>
+          </div>
+        </div>
+
+        <!-- ================= MODAL EDIT (LENGKAP & JELAS) ================= -->
+        <div id="modalEdit" class="modal">
+          <div class="modal-content">
+            <span class="close" onclick="closeEdit()">&times;</span>
+            <h3>Edit Peminjaman</h3>
+
+            <form method="POST" id="formEditPinjam">
+              <!-- INFO BUKU (READONLY) -->
+              <input type="text" id="editJudul" readonly />
+
+              <input
+                type="text"
+                name="nama"
+                id="editNama"
+                placeholder="Nama Peminjam"
+                required
+              />
+
+              <input
+                type="number"
+                name="jumlah"
+                id="editJumlah"
+                min="1"
+                required
+              />
+
+              <div class="modal-actions">
+                <button type="button" class="btn-cancel" onclick="closeEdit()">
+                  Batal
+                </button>
+                <button type="submit" class="btn-save">Update</button>
+              </div>
+            </form>
+          </div>
+        </div>
+
+        <!-- ================= TABLE ================= -->
+        <table>
+          <thead>
+            <tr>
+              <th>No</th>
+              <th>Nama</th>
+              <th>Buku</th>
+              <th>Jumlah</th>
+              <th>Aksi</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% if pinjam %} {% for p in pinjam %}
+            <tr>
+              <td>{{ loop.index }}</td>
+              <td>{{ p.nama }}</td>
+              <td>{{ p.judul }}</td>
+              <td>{{ p.jumlah }}</td>
+              <td>
+                <!-- ✏️ EDIT POPUP -->
+                <button
+                  class="btn-edit"
+                  onclick="openEdit('{{ p.id }}','{{ p.nama }}','{{ p.jumlah }}','{{ p.judul }}')"
+                  title="Edit"
+                >
+                  ✏️
+                </button>
+
+                <!-- 🗑 DELETE -->
+                <a
+                  href="/pinjam/delete/{{ p.id }}"
+                  class="btn-delete"
+                  onclick="return confirm('Hapus peminjaman ini?');"
+                  title="Hapus"
+                  >🗑</a
+                >
+              </td>
+            </tr>
+            {% endfor %} {% else %}
+            <tr>
+              <td colspan="5">Belum ada data peminjaman</td>
+            </tr>
+            {% endif %}
+          </tbody>
+        </table>
+      </main>
+    </div>
+
+    <!-- ================= JAVASCRIPT ================= -->
+    <script>
+      /* ===== PINJAM ===== */
+      function openPinjam() {
+        document.getElementById("modalPinjam").style.display = "block";
+      }
+      function closePinjam() {
+        document.getElementById("modalPinjam").style.display = "none";
+      }
+
+      /* ===== EDIT (SAMA SEPERTI EDIT BUKU) ===== */
+      function openEdit(id, nama, jumlah, judul) {
+        document.getElementById("editJudul").value = "Buku : " + judul;
+        document.getElementById("editNama").value = nama;
+        document.getElementById("editJumlah").value = jumlah;
+        document.getElementById("formEditPinjam").action = "/pinjam/edit/" + id;
+        document.getElementById("modalEdit").style.display = "block";
+      }
+      function closeEdit() {
+        document.getElementById("modalEdit").style.display = "none";
+      }
+
+      /* ===== CLICK OUTSIDE ===== */
+      window.onclick = function (e) {
+        if (e.target === modalPinjam) closePinjam();
+        if (e.target === modalEdit) closeEdit();
+      };
+    </script>
+
+    {% if error %}
+    <script>
+      openPinjam();
+    </script>
+    {% endif %}
+  </body>
+</html>

@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Dashboard | Perpustakaan</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <!-- CSS -->
+    <link
+      rel="stylesheet"
+      href="{{ url_for('static', filename='style.css') }}"
+    />
+
+    <!-- CHART JS -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  </head>
+
+  <body>
+    <div class="layout">
+      <!-- ================= SIDEBAR ================= -->
+      <aside class="sidebar">
+        <h3>📚 Perpustakaan</h3>
+        <a href="/dashboard" class="active">🏠 Dashboard</a>
+        <a href="/buku">📘 Manajemen Buku</a>
+        <a href="/pinjam">🔄 Peminjaman Buku</a>
+        <a href="/logout" class="logout">🚪 Logout</a>
+      </aside>
+
+      <!-- ================= CONTENT ================= -->
+      <main class="content">
+        <h2>Dashboard</h2>
+        <p>Selamat datang, <b>{{ user }}</b></p>
+
+        <!-- ================= NOTIFIKASI ================= -->
+        {% if buku_habis > 0 %}
+        <div class="alert alert-danger">
+          ⚠️ {{ buku_habis }} buku stok habis, segera tambahkan stok!
+        </div>
+        {% endif %} {% if buku_menipis > 0 %}
+        <div class="alert alert-warning">
+          ⚠️ {{ buku_menipis }} buku stok hampir habis
+        </div>
+        {% endif %}
+
+        <!-- ================= STATISTIK ================= -->
+        <div class="cards">
+          <div class="card">
+            <h4>Total Buku</h4>
+            <b>{{ total_buku }}</b>
+          </div>
+          <div class="card">
+            <h4>Buku Dipinjam</h4>
+            <b>{{ buku_dipinjam }}</b>
+          </div>
+          <div class="card">
+            <h4>Buku Tersedia</h4>
+            <b>{{ buku_tersedia }}</b>
+          </div>
+          <div class="card red">
+            <h4>Buku Habis</h4>
+            <b>{{ buku_habis }}</b>
+          </div>
+          <div class="card yellow">
+            <h4>Peminjam Aktif</h4>
+            <b>{{ total_peminjam }}</b>
+          </div>
+        </div>
+
+        <!-- ================= GRAFIK ================= -->
+        <div class="chart-box">
+          <h3>Statistik Buku</h3>
+          <canvas id="grafikBuku"></canvas>
+        </div>
+      </main>
+    </div>
+
+    <!-- ================= SCRIPT GRAFIK ================= -->
+    <script>
+      const ctx = document.getElementById("grafikBuku");
+
+      new Chart(ctx, {
+        type: "bar",
+        data: {
+          labels: ["Total Buku", "Dipinjam", "Tersedia", "Habis"],
+          datasets: [
+            {
+              label: "Jumlah",
+              data: [
+                {{ total_buku }},
+                {{ buku_dipinjam }},
+                {{ buku_tersedia }},
+                {{ buku_habis }}
+              ],
+              backgroundColor: [
+                "#3498db",
+                "#e67e22",
+                "#2ecc71",
+                "#e74c3c"
+              ],
+            },
+          ],
+        },
+        options: {
+          responsive: true,
+          plugins: {
+            legend: {
+              display: false,
+            },
+          },
+        },
+      });
+    </script>
+  </body>
+</html>

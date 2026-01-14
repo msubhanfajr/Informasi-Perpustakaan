@@ -1,0 +1,225 @@
+/* ==================================================
+   RESET & GLOBAL
+================================================== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Segoe UI", Arial, sans-serif;
+}
+
+body {
+  background: #f4f6f8;
+  color: #333;
+}
+
+/* ==================================================
+   LOGIN & REGISTER PAGE
+================================================== */
+.login-container {
+  min-height: 100vh;
+  background: linear-gradient(135deg, #3498db, #2c3e50);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+}
+
+.login-card {
+  background: #ffffff;
+  width: 420px;
+  padding: 30px;
+  border-radius: 14px;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+  animation: fadeIn 0.4s ease;
+}
+
+/* HEADER */
+.login-header {
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+.login-header .icon {
+  font-size: 42px;
+  margin-bottom: 5px;
+  display: block;
+}
+
+.login-card h2 {
+  text-align: center;
+  color: #2c3e50;
+  margin-bottom: 5px;
+}
+
+.login-card p {
+  text-align: center;
+  font-size: 14px;
+  color: #666;
+}
+
+/* FORM */
+.login-card form {
+  margin-top: 20px;
+}
+
+.login-card input {
+  width: 100%;
+  padding: 12px 14px;
+  margin-bottom: 12px;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+  font-size: 14px;
+  transition: 0.2s;
+}
+
+.login-card input:focus {
+  border-color: #3498db;
+  box-shadow: 0 0 0 2px rgba(52, 152, 219, 0.15);
+  outline: none;
+}
+
+/* BUTTON */
+.login-card button {
+  width: 100%;
+  padding: 12px;
+  background: #3498db;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 15px;
+  font-weight: 600;
+  transition: 0.3s;
+}
+
+.login-card button:hover {
+  background: #2980b9;
+  transform: translateY(-1px);
+}
+
+/* ERROR & SUCCESS */
+.error-box {
+  margin-top: 12px;
+  padding: 10px;
+  background: #fdecea;
+  color: #e74c3c;
+  border-radius: 8px;
+  font-size: 14px;
+  text-align: center;
+}
+
+.login-card div[style*="color: green"] {
+  margin-top: 12px;
+  padding: 10px;
+  background: #eafaf1;
+  color: #27ae60 !important;
+  border-radius: 8px;
+  font-size: 14px;
+  text-align: center;
+}
+
+/* LINK */
+.login-card a {
+  color: #3498db;
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.login-card a:hover {
+  text-decoration: underline;
+}
+
+/* ==================================================
+   DASHBOARD
+================================================== */
+.layout {
+  display: flex;
+  min-height: 100vh;
+}
+
+.sidebar {
+  width: 240px;
+  background: #2c3e50;
+  color: white;
+  padding: 25px 20px;
+}
+
+.sidebar h3 {
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+.sidebar a {
+  display: block;
+  color: #ecf0f1;
+  text-decoration: none;
+  padding: 12px;
+  border-radius: 8px;
+  margin-bottom: 10px;
+  transition: 0.3s;
+}
+
+.sidebar a:hover {
+  background: #34495e;
+}
+
+.sidebar .logout {
+  background: #e74c3c;
+}
+
+.sidebar .logout:hover {
+  background: #c0392b;
+}
+
+.content {
+  flex: 1;
+  padding: 30px;
+}
+
+.content h2 {
+  margin-bottom: 5px;
+}
+
+.content p {
+  margin-bottom: 25px;
+  color: #555;
+}
+
+/* DASHBOARD CARDS */
+.cards {
+  display: flex;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.card {
+  flex: 1;
+  min-width: 200px;
+  background: white;
+  padding: 25px;
+  border-radius: 14px;
+  text-align: center;
+  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.1);
+}
+
+.card b {
+  font-size: 32px;
+  display: block;
+  margin-top: 10px;
+  color: #3498db;
+}
+
+/* ==================================================
+   ANIMATION
+================================================== */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(15px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}

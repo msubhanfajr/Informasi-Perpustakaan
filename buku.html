@@ -1,0 +1,242 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Manajemen Buku & Inventaris</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link
+      rel="stylesheet"
+      href="{{ url_for('static', filename='buku.css') }}"
+    />
+  </head>
+
+  <body>
+    <div class="layout">
+      <!-- SIDEBAR -->
+      <aside class="sidebar">
+        <h3>📚 Perpustakaan</h3>
+        <a href="/dashboard">🏠 Dashboard</a>
+        <a href="/buku" class="active">📘 Manajemen Buku</a>
+        <a href="/pinjam">🔄 Peminjaman</a>
+        <a href="/logout" class="logout">🚪 Logout</a>
+      </aside>
+
+      <!-- CONTENT -->
+      <main class="content">
+        <h2>Manajemen Buku & Inventaris</h2>
+
+        <!-- TOOLBAR -->
+        <div class="toolbar">
+          <button class="btn-add" onclick="openTambah()">+ Buku Baru</button>
+          <button class="btn-add green" onclick="openStok()">
+            + Stok Masuk
+          </button>
+        </div>
+
+        <!-- ================= TABEL BUKU ================= -->
+        <h3>📘 Daftar Buku</h3>
+        <table>
+          <thead>
+            <tr>
+              <th>No</th>
+              <th>Judul</th>
+              <th>Penulis</th>
+              <th>Stok</th>
+              <th>Status</th>
+              <th>Aksi</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for b in buku %}
+            <tr>
+              <td>{{ loop.index }}</td>
+              <td>{{ b.judul }}</td>
+              <td>{{ b.penulis }}</td>
+              <td>{{ b.stok }}</td>
+              <td>
+                {% if b.stok == 0 %}
+                <span class="badge red">Habis</span>
+                {% elif b.stok <= 2 %}
+                <span class="badge yellow">Menipis</span>
+                {% else %}
+                <span class="badge green">Tersedia</span>
+                {% endif %}
+              </td>
+              <td>
+                <!-- ✏️ EDIT -->
+                <button
+                  class="btn-edit"
+                  onclick="openEditBuku('{{ b.id }}','{{ b.judul }}','{{ b.penulis }}','{{ b.stok }}')"
+                >
+                  ✏️
+                </button>
+
+                <!-- 🗑 DELETE -->
+                <a
+                  href="/buku/delete/{{ b.id }}"
+                  class="btn-delete"
+                  onclick="return confirm('Hapus buku ini?');"
+                  >🗑</a
+                >
+              </td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+
+        <!-- ================= LOG INVENTARIS ================= -->
+        <h3 style="margin-top: 40px">📑 Log Inventaris</h3>
+        <table>
+          <thead>
+            <tr>
+              <th>No</th>
+              <th>Aksi</th>
+              <th>Judul</th>
+              <th>Jumlah</th>
+              <th>Waktu</th>
+              <th>Aksi</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for l in log %}
+            <tr>
+              <td>{{ loop.index }}</td>
+              <td>{{ l.aksi }}</td>
+              <td>{{ l.judul }}</td>
+              <td>{{ l.jumlah }}</td>
+              <td>{{ l.waktu }}</td>
+              <td>
+                <!-- ✏️ EDIT LOG -->
+                <button
+                  class="btn-edit"
+                  onclick="openEditLog('{{ loop.index0 }}','{{ l.jumlah }}')"
+                >
+                  ✏️
+                </button>
+
+                <!-- 🗑 DELETE LOG -->
+                <a
+                  href="/log/delete/{{ loop.index0 }}"
+                  class="btn-delete"
+                  onclick="return confirm('Hapus log ini?');"
+                  >🗑</a
+                >
+              </td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </main>
+    </div>
+
+    <!-- ================= MODAL TAMBAH BUKU ================= -->
+    <div id="modalTambah" class="modal">
+      <div class="modal-content">
+        <span class="close" onclick="closeTambah()">&times;</span>
+        <h3>Tambah Buku Baru</h3>
+        <form method="POST" action="/buku/tambah">
+          <input name="judul" placeholder="Judul Buku" required />
+          <input name="penulis" placeholder="Penulis" required />
+          <input type="number" name="stok" min="0" required />
+          <button class="btn-save">Simpan</button>
+        </form>
+      </div>
+    </div>
+
+    <!-- ================= MODAL EDIT BUKU ================= -->
+    <div id="modalEditBuku" class="modal">
+      <div class="modal-content">
+        <span class="close" onclick="closeEditBuku()">&times;</span>
+        <h3>Edit Buku</h3>
+        <form method="POST" id="formEditBuku">
+          <input name="judul" id="editJudul" required />
+          <input name="penulis" id="editPenulis" required />
+          <input type="number" name="stok" id="editStok" min="0" required />
+          <button class="btn-save">Update</button>
+        </form>
+      </div>
+    </div>
+
+    <!-- ================= MODAL STOK MASUK ================= -->
+    <div id="modalStok" class="modal">
+      <div class="modal-content">
+        <span class="close" onclick="closeStok()">&times;</span>
+        <h3>Stok Masuk</h3>
+        <form method="POST" action="/buku/stok">
+          <select name="buku_id" required>
+            {% for b in buku %}
+            <option value="{{ b.id }}">{{ b.judul }}</option>
+            {% endfor %}
+          </select>
+          <input type="number" name="jumlah" min="1" required />
+          <button class="btn-save">Tambah</button>
+        </form>
+      </div>
+    </div>
+
+    <!-- ================= MODAL EDIT LOG ================= -->
+    <div id="modalEditLog" class="modal">
+      <div class="modal-content">
+        <span class="close" onclick="closeEditLog()">&times;</span>
+        <h3>Edit Log Inventaris</h3>
+        <form method="POST" id="formEditLog">
+          <input
+            type="number"
+            name="jumlah"
+            id="editLogJumlah"
+            min="1"
+            required
+          />
+          <button class="btn-save">Update</button>
+        </form>
+      </div>
+    </div>
+
+    <script>
+      /* TAMBAH */
+      function openTambah() {
+        modalTambah.style.display = "block";
+      }
+      function closeTambah() {
+        modalTambah.style.display = "none";
+      }
+
+      /* EDIT BUKU */
+      function openEditBuku(id, judul, penulis, stok) {
+        editJudul.value = judul;
+        editPenulis.value = penulis;
+        editStok.value = stok;
+        formEditBuku.action = "/buku/edit/" + id;
+        modalEditBuku.style.display = "block";
+      }
+      function closeEditBuku() {
+        modalEditBuku.style.display = "none";
+      }
+
+      /* STOK */
+      function openStok() {
+        modalStok.style.display = "block";
+      }
+      function closeStok() {
+        modalStok.style.display = "none";
+      }
+
+      /* EDIT LOG */
+      function openEditLog(i, jumlah) {
+        editLogJumlah.value = jumlah;
+        formEditLog.action = "/log/edit/" + i;
+        modalEditLog.style.display = "block";
+      }
+      function closeEditLog() {
+        modalEditLog.style.display = "none";
+      }
+
+      window.onclick = (e) => {
+        if (e.target == modalTambah) closeTambah();
+        if (e.target == modalEditBuku) closeEditBuku();
+        if (e.target == modalStok) closeStok();
+        if (e.target == modalEditLog) closeEditLog();
+      };
+    </script>
+  </body>
+</html>

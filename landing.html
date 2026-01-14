@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Perpustakaan Digital</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <!-- Font -->
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: "Poppins", sans-serif;
+      }
+
+      body {
+        background: #f4f6f9;
+        color: #333;
+      }
+
+      /* ===== NAVBAR ===== */
+      header {
+        background: #2c3e50;
+        color: #fff;
+        padding: 20px 60px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+
+      header h1 {
+        font-size: 22px;
+        font-weight: 600;
+      }
+
+      nav a {
+        color: #fff;
+        text-decoration: none;
+        margin-left: 20px;
+        font-weight: 500;
+      }
+
+      nav a.btn {
+        background: #3498db;
+        padding: 8px 18px;
+        border-radius: 6px;
+      }
+
+      /* ===== HERO ===== */
+      .hero {
+        display: grid;
+        grid-template-columns: 1.2fr 1fr;
+        gap: 40px;
+        padding: 80px 60px;
+        background: #ffffff;
+        align-items: center;
+      }
+
+      .hero h2 {
+        font-size: 42px;
+        color: #2c3e50;
+        margin-bottom: 20px;
+      }
+
+      .hero p {
+        font-size: 17px;
+        line-height: 1.7;
+        margin-bottom: 30px;
+        color: #555;
+      }
+
+      .hero a {
+        display: inline-block;
+        background: #3498db;
+        color: #fff;
+        padding: 14px 30px;
+        border-radius: 6px;
+        text-decoration: none;
+        font-weight: 600;
+      }
+
+      .hero img {
+        width: 100%;
+        max-width: 420px;
+      }
+
+      /* ===== FEATURES ===== */
+      section {
+        padding: 70px 60px;
+      }
+
+      section h3 {
+        text-align: center;
+        font-size: 32px;
+        margin-bottom: 50px;
+        color: #2c3e50;
+      }
+
+      .features {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 25px;
+      }
+
+      .feature {
+        background: #fff;
+        padding: 30px;
+        border-radius: 10px;
+        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+      }
+
+      .feature h4 {
+        margin-bottom: 15px;
+        color: #3498db;
+      }
+
+      /* ===== CTA ===== */
+      .cta {
+        background: #3498db;
+        color: #fff;
+        text-align: center;
+        padding: 70px 20px;
+      }
+
+      .cta h3 {
+        font-size: 30px;
+        margin-bottom: 20px;
+      }
+
+      .cta a {
+        display: inline-block;
+        background: #fff;
+        color: #3498db;
+        padding: 14px 28px;
+        border-radius: 6px;
+        margin: 8px;
+        text-decoration: none;
+        font-weight: 600;
+      }
+
+      /* ===== FOOTER ===== */
+      footer {
+        background: #2c3e50;
+        color: #ccc;
+        text-align: center;
+        padding: 20px;
+        font-size: 14px;
+      }
+
+      /* ===== RESPONSIVE ===== */
+      @media (max-width: 900px) {
+        .hero {
+          grid-template-columns: 1fr;
+          text-align: center;
+        }
+        .hero img {
+          margin: 0 auto;
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <!-- NAVBAR -->
+    <header>
+      <h1>📚 Perpustakaan Digital</h1>
+      <nav>
+        <a href="/login">Login</a>
+        <a href="/register" class="btn">Daftar</a>
+      </nav>
+    </header>
+
+    <!-- HERO -->
+    <div class="hero">
+      <div>
+        <h2>Sistem Peminjaman Buku Modern</h2>
+        <p>
+          Aplikasi perpustakaan berbasis web untuk mengelola data buku,
+          peminjaman, dan laporan secara cepat, rapi, dan aman.
+        </p>
+        <a href="/login">Masuk ke Aplikasi</a>
+      </div>
+
+      <img
+        src="https://cdn-icons-png.flaticon.com/512/2232/2232688.png"
+        alt="Library"
+      />
+    </div>
+
+    <!-- FEATURES -->
+    <section>
+      <h3>Fitur Utama</h3>
+      <div class="features">
+        <div class="feature">
+          <h4>📊 Dashboard</h4>
+          <p>Lihat statistik buku, stok, dan peminjaman secara real-time.</p>
+        </div>
+        <div class="feature">
+          <h4>📘 Manajemen Buku</h4>
+          <p>Tambah, edit, dan hapus data buku dengan mudah.</p>
+        </div>
+        <div class="feature">
+          <h4>🧾 Peminjaman</h4>
+          <p>Pencatatan peminjaman otomatis dengan kontrol stok.</p>
+        </div>
+        <div class="feature">
+          <h4>🔐 Login Aman</h4>
+          <p>Sistem login & session untuk keamanan data.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA -->
+    <div class="cta">
+      <h3>Siap Mengelola Perpustakaan Anda?</h3>
+      <p>Login atau buat akun untuk mulai menggunakan aplikasi</p>
+    </div>
+
+    <!-- FOOTER -->
+    <footer>© 2026 Perpustakaan Digital | Aplikasi Flask</footer>
+  </body>
+</html>

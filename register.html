@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Daftar Akun</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <link
+      rel="stylesheet"
+      href="{{ url_for('static', filename='style.css') }}"
+    />
+  </head>
+
+  <body>
+    <div class="login-container">
+      <div class="login-card">
+        <h2>Daftar Akun</h2>
+
+        <form method="POST">
+          <input type="text" name="username" placeholder="Username" required />
+          <input
+            type="password"
+            name="password"
+            placeholder="Password"
+            required
+          />
+          <input
+            type="password"
+            name="confirm"
+            placeholder="Konfirmasi Password"
+            required
+          />
+          <button type="submit">Daftar</button>
+        </form>
+
+        {% if error %}
+        <div class="error-box">{{ error }}</div>
+        {% endif %} {% if success %}
+        <div style="color: green; margin-top: 10px">{{ success }}</div>
+        {% endif %}
+
+        <p style="margin-top: 15px">
+          Sudah punya akun?
+          <!-- BALIK KE LOGIN -->
+          <a href="{{ url_for('login') }}">Login</a>
+        </p>
+      </div>
+    </div>
+  </body>
+</html>
